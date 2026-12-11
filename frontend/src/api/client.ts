@@ -2,8 +2,10 @@ import axios from 'axios';
 
 export const TOKEN_KEY = 'minijira_token';
 
+const rawBaseUrl = import.meta.env.VITE_API_URL || 'http://localhost:8080';
+
 export const apiClient = axios.create({
-  baseURL: import.meta.env.VITE_API_URL || 'http://localhost:8080',
+  baseURL: rawBaseUrl.replace(/\/+$/, ''),
   headers: {
     'Content-Type': 'application/json',
   },
